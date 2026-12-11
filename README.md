@@ -2,6 +2,8 @@
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 
+[![MCP server rated C on Glama](https://glama.ai/mcp/servers/TechVentures-Lab/httrack-mcp/badges/score.svg)](https://glama.ai/mcp/servers/TechVentures-Lab/httrack-mcp)
+
 A [FastMCP](https://gofastmcp.com) (Model Context Protocol) server that wraps the classic
 [HTTrack](https://www.httrack.com) website copier, so AI agents can mirror websites into a
 shared archive and then browse, read, and search the downloaded content — all over MCP.

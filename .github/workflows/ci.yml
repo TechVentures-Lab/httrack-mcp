@@ -1,5 +1,5 @@
 # CI: syntax check, Dockerfile sanity, and image build.
-# Copyright (C) 2026 Tech Ventures VCC
+# Copyright (C) 2026 "TECH VENTURES" ДПК (Tech Ventures R&D Lab)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 name: ci
 

@@ -6,7 +6,7 @@ A [FastMCP](https://gofastmcp.com) (Model Context Protocol) server that wraps th
 [HTTrack](https://www.httrack.com) website copier, so AI agents can mirror websites into a
 shared archive and then browse, read, and search the downloaded content — all over MCP.
 
-**Copyright (C) 2026 [Tech Ventures VCC](https://github.com/TechVentures-Studio).**
+**Copyright (C) 2026 [Tech Ventures R&D Lab](https://techventures.systems).**
 Licensed under the **GNU Affero General Public License v3.0** (see [LICENSE](LICENSE)).
 
 ## Why
@@ -31,7 +31,26 @@ the archive via `catalog`, `list_files`, `read_file`, and `search_files`.
 
 Prerequisites: Docker.
 
+**Option A — pull the published image from GHCR (recommended):**
+
 ```bash
+docker run -i --rm ghcr.io/techventures-lab/httrack-mcp-server:v1.0.4
+```
+
+For a persistent HTTP deployment with a writable archive volume:
+
+```bash
+docker run -d --name httrack-mcp --restart unless-stopped \
+  -p 9050:8000 \
+  -v /path/to/your/archive:/data:rw \
+  ghcr.io/techventures-lab/httrack-mcp-server:v1.0.4
+```
+
+**Option B — build locally:**
+
+```bash
+git clone https://github.com/TechVentures-Lab/httrack-mcp.git
+cd httrack-mcp
 docker build -t httrack-mcp-server .
 
 docker run -d --name httrack-mcp --restart unless-stopped \
@@ -50,7 +69,7 @@ Example for MCPHub-style gateways (`streamable-http`):
 {
   "httrack": {
     "type": "streamable-http",
-    "url": "http://192.168.1.35:9050/mcp",
+    "url": "http://<docker-host>:9050/mcp",
     "enabled": true,
     "description": "HTTrack site mirroring + archive browsing",
     "owner": "admin"
@@ -83,5 +102,5 @@ version 3 of the License, or (at your option) any later version.
 If you run a **modified** version of this server as a network service, AGPL §13 requires
 you to offer your users the corresponding source of that modified version.
 
-Copyright (C) 2026 Tech Ventures VCC. HTTrack itself is GPL-licensed by Xavier Roche and
+Copyright (C) 2026 "TECH VENTURES" ДПК (Tech Ventures R&D Lab). HTTrack itself is GPL-licensed by Xavier Roche and
 contributors; this project only shells out to it and is not affiliated with it.

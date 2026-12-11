@@ -13,7 +13,7 @@ Everything runs in one Docker container; downloads land in a single volume you c
 ## 2. Install
 
 ```bash
-git clone https://github.com/TechVentures-Studio/httrack-mcp.git
+git clone https://github.com/TechVentures-Lab/httrack-mcp.git
 cd httrack-mcp
 docker build -t httrack-mcp-server .
 ```
@@ -122,7 +122,7 @@ in any browser.
 
 ## 9. License
 
-Copyright (C) 2026 Tech Ventures VCC. This program is free software under the
+Copyright (C) 2026 "TECH VENTURES" ДПК (Tech Ventures R&D Lab). This program is free software under the
 **GNU Affero General Public License v3.0** — see [LICENSE](LICENSE). If you run a modified
 version as a network service for others, you must offer those users the corresponding
 source (AGPL §13).

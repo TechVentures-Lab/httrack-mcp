@@ -1,5 +1,5 @@
 # Release: build and publish the image to GHCR.
-# Copyright (C) 2026 Tech Ventures VCC
+# # Copyright (C) 2026 "TECH VENTURES" ДПК (Tech Ventures R&D Lab)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Packages pushed with GITHUB_TOKEN inherit this repo's public visibility.
 name: release
@@ -26,9 +26,9 @@ jobs:
         id: ver
         run: echo "version=${{ inputs.version || github.ref_name }}" >> "$GITHUB_OUTPUT"
       - name: Build image
-        run: docker build -t ghcr.io/techventures-studio/httrack-mcp-server:${{ steps.ver.outputs.version }} -t ghcr.io/techventures-studio/httrack-mcp-server:latest .
+        run: docker build -t ghcr.io/techventures-lab/httrack-mcp-server:${{ steps.ver.outputs.version }} -t ghcr.io/techventures-lab/httrack-mcp-server:latest .
       - name: Push image
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
-          docker push ghcr.io/techventures-studio/httrack-mcp-server:${{ steps.ver.outputs.version }}
-          docker push ghcr.io/techventures-studio/httrack-mcp-server:latest
+          docker push ghcr.io/techventures-lab/httrack-mcp-server:${{ steps.ver.outputs.version }}
+          docker push ghcr.io/techventures-lab/httrack-mcp-server:latest

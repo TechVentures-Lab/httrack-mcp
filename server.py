@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """HTTrack MCP server: mirror sites + browse/search downloaded archives.
 
-Runs inside a container with the Terramaster web archive mounted at /data
-(same volume the WebHTTrack GUI writes to). Exposes streamable-http MCP at /mcp.
+Runs inside a container with the web archive volume mounted at /data
+(any directory writable by the WebHTTrack GUI works). Exposes streamable-http MCP at /mcp.
 """
 import json
 import os
